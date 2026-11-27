@@ -1,0 +1,117 @@
+# QUESTÃO 1
+# Crie uma classe chamada ContaBancaria.
+
+class ContaBancaria:
+
+    def __init__(self, numero_conta, titular, saldo=0.0):
+        self.numero_conta = numero_conta
+        self.titular = titular
+        self.saldo = saldo
+
+    def exibir_saldo(self):
+        print(f"Titular: {self.titular}")
+        print(f"Conta: {self.numero_conta}")
+        print(f"Saldo atual: R$ {self.saldo:.2f}")
+
+    def depositar(self, deposito):
+        if deposito <= 0:
+            print("Valor inválido")
+        else:
+            self.saldo += deposito
+            print("Depósito realizado com sucesso!")
+            self.exibir_saldo()
+
+
+    def sacar(self, saque):
+        if saque <= 0:
+            print("Valor inválido")
+        elif saque > self.saldo:
+            print("Erro: saldo insuficiente.")
+        else:
+            self.saldo -= saque
+            print("Saque realizado com sucesso!")
+            self.exibir_saldo()
+
+conta = ContaBancaria("12345", "Maria", 1000.0)
+conta.exibir_saldo()
+conta.depositar(200)
+conta.sacar(300)
+
+
+# QUESTÃO 2
+
+class ContaBancaria:
+
+    def __init__(self, numero_conta, titular, saldo=0.0):
+        self.numero_conta = numero_conta
+        self.titular = titular
+        self.__saldo = saldo
+
+    def exibir_saldo(self):
+        print(f"Titular: {self.titular}")
+        print(f"Conta: {self.numero_conta}")
+        print(f"Saldo atual: R$ {self.__saldo:.2f}")
+
+    def depositar(self, deposito):
+        if deposito <= 0:
+            print("Valor inválido")
+        else:
+            self.__saldo += deposito
+            print("Depósito realizado com sucesso!")
+            self.exibir_saldo()
+
+    def sacar(self, saque):
+        if saque <= 0:
+            print("Valor inválido")
+        elif saque > self.__saldo:
+            print("Saldo insuficiente")
+        else:
+            self.__saldo -= saque
+            print("Saque realizado com sucesso!")
+            self.exibir_saldo()
+
+
+conta = ContaBancaria("12345", "Maria", 1000.0)
+conta.exibir_saldo()
+conta.depositar(200)
+conta.sacar(300)
+
+# QUESTÃO 3
+
+class Produto:
+
+    def __init__(self, nome, preco, quantidade):
+        self.nome = nome
+        self.preco = preco
+
+        if quantidade < 0:
+            self.__quantidade = 0
+        else:
+            self.__quantidade = quantidade
+
+    def exibir_informacoes(self):
+        print(f"Nome: {self.nome}")
+        print(f"Preço: R$ {self.preco:.2f}")
+        print(f"Quantidade: {self.__quantidade}")
+
+    def adicionar_estoque(self, quantidade):
+        if quantidade <= 0:
+            print("Quantidade inválida")
+        else:
+            self.__quantidade += quantidade
+            print("Produto adicionado ao estoque!")
+
+    def remover_estoque(self, quantidade):
+        if quantidade <= 0:
+            print("Quantidade inválida")
+        elif quantidade > self.__quantidade:
+            print("Estoque insuficiente!")
+        else:
+            self.__quantidade -= quantidade
+            print("Produto removido do estoque!")
+
+produto = Produto("Notebook", 2500.00, 10)
+produto.exibir_informacoes()
+produto.adicionar_estoque(5)
+produto.remover_estoque(3)
+produto.exibir_informacoes()
