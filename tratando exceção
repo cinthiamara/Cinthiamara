@@ -1,0 +1,7 @@
+try:
+     idade = int(input("Digite sua idade: "))
+
+     print("sua idade é:", idade)
+
+except ValueError:
+     print("Erro: digite apenas números!")
