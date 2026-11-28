@@ -1,0 +1,102 @@
+#1)Somas de dois numeros
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+
+soma = n1 + n2
+
+print("A soma é:", soma)
+
+#2)Operações matemáticas
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+
+print("Multiplicação:", n1 * n2)
+print("Divisão:", n1 / n2)
+print("Exponenciação:", n1 ** n2)
+print("Resto da divisão:", n1 % n2)
+
+#3) Turno de estudo
+turno = input("Digite M, V ou N: ").upper()
+
+if turno == "M":
+    print("Bom Dia!")
+elif turno == "V":
+    print("Boa Tarde!")
+elif turno == "N":
+    print("Boa Noite!")
+else:
+    print("Valor Inválido!")
+
+#4)Usuário e senha
+while True:
+    usuario = input("Digite o nome de usuário: ")
+    senha = input("Digite a senha: ")
+
+    if usuario == senha:
+        print("Erro! A senha não pode ser igual ao usuário.")
+    else:
+        print("Cadastro realizado com sucesso!")
+        break
+
+#5)Número positivo ou negativo
+numero = float(input("Digite um número: "))
+
+if numero > 0:
+    print("Número positivo")
+elif numero < 0:
+    print("Número negativo")
+else:
+    print("O número é zero")
+
+#6)Número par ou ímpar
+numero = int(input("Digite um número: "))
+
+if numero % 2 == 0:
+    print("O número é par")
+else:
+    print("O número é ímpar")
+
+#7)nome = input("Digite seu nome: ")
+
+print("Seja bem-vindo(a),", nome + ".")
+
+#8)Soma e média de cinco números
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+n3 = float(input("Digite o terceiro número: "))
+n4 = float(input("Digite o quarto número: "))
+n5 = float(input("Digite o quinto número: "))
+
+soma = n1 + n2 + n3 + n4 + n5
+media = soma / 5
+
+print("A soma dos números inseridos é:", soma)
+print("A média dos números inseridos é:", media)
+
+#9)n1 = int(input("Digite o primeiro número: "))
+n2 = int(input("Digite o segundo número: "))
+
+for i in range(n1 + 1, n2):
+    print(i, end=", ")
+
+#10)numero = int(input("Montar a tabuada de: "))
+inicio = int(input("Começar por: "))
+fim = int(input("Terminar em: "))
+
+print("Vou montar a tabuada de", numero,
+      "começando em", inicio, "e terminando em", fim, ":")
+
+for i in range(inicio, fim + 1):
+    print(numero, "X", i, "=", numero * i)
+
+#11) Extra – Lista com cinco números
+numeros = []
+
+for i in range(5):
+    numero = int(input("Digite um número inteiro: "))
+    numeros.append(numero)
+
+print("Os números digitados foram:")
+
+for numero in numeros:
+    print(numero)
