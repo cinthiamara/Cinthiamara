@@ -1,0 +1,48 @@
+#1
+class Animal:
+    def emitirSom(self):
+        print("O animal está emitindo um som.")
+class Cachorro(Animal):
+    def emitirSom(self):
+        print("Au au!")
+class Gato(Animal):
+    def emitirSom(self):
+        print("Miau!")
+class Pato(Animal):
+    def emitirSom(self):
+        print("Quá quá!")
+
+# Criando os objetos
+Txutxucao = Cachorro()
+Garfield = Gato()
+Donald = Pato()
+
+# Chamando o método de cada objeto
+Txutxucao.emitirSom()
+Garfield.emitirSom()
+Donald.emitirSom()
+
+#2
+class Funcionario:
+    def __init__(self, nome, salarioBase):
+        self.nome = nome
+        self.salarioBase = salarioBase
+    def calcularSalario(self):
+        return self.salarioBase
+class FuncionarioCLT(Funcionario):
+    def calcularSalario(self):
+        return self.salarioBase * 1.10
+class FuncionarioHorista(Funcionario):
+    def calcularSalario(self):
+        return self.salarioBase
+
+# Criando os objetos
+func1 = FuncionarioCLT("Maria", 2000)
+func2 = FuncionarioHorista("João", 1500)
+
+# Exibindo os resultados
+print("Funcionário CLT:", func1.nome)
+print("Salário:", func1.calcularSalario())
+
+print("Funcionário Horista:", func2.nome)
+print("Salário:", func2.calcularSalario())
